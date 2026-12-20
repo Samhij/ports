@@ -1,9 +1,11 @@
 name=btop
 version=1.4.8
 release=1
-source=(https://github.com/aristocratos/btop/archive/refs/tags/v1.4.8.zip)
+source=(https://github.com/aristocratos/btop/archive/refs/tags/v$version.tar.gz)
 depends=
 
 build() {
-    make DESTDIR=$PKG install PREFIX=/usr
+    cd $name-$version
+    make
+    make DESTDIR=$PKG install
 }
