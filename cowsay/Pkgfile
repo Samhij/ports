@@ -1,0 +1,12 @@
+name=cowsay
+version=1.5.0
+release=1
+source=(https://github.com/piuccio/cowsay/archive/refs/tags/v$version.tar.gz)
+
+build() {
+    cd $name-$version
+    npm install
+    npm run prepare
+    npm test
+    npm install -g --prefix $PKG/usr --install-links .
+}

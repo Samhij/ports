@@ -1,0 +1,13 @@
+name=tree
+version=2.3.2
+release=1
+source=(http://oldmanprogrammer.net/tar/tree/$name-$version.tgz)
+depends=
+
+build() {
+    cd $name-$version
+    make
+    mkdir -p $PKG/usr/bin $PKG/usr/share/man/man1
+    install -m755 tree $PKG/usr/bin/tree
+    install -m644 doc/tree.1 $PKG/usr/share/man/man1/tree.1
+}

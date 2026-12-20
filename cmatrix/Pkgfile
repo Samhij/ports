@@ -1,0 +1,13 @@
+name=cmatrix
+version=2.0
+release=1
+source=(https://github.com/abishekvashok/cmatrix/releases/download/v2.0/cmatrix-v2.0-Butterscotch.tar)
+depends=("ncurses")
+
+build() {
+    # the tarball extracts to cmatrix, not cmatrix-2.0
+    cd $name
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+}

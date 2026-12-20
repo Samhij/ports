@@ -1,0 +1,13 @@
+name=sl
+version=5.02
+release=1
+source=(https://github.com/mtoyoda/sl/archive/refs/tags/$version.tar.gz)
+depends=("ncurses")
+
+build() {
+    cd $name-$version
+    make
+    mkdir -p $PKG/usr/bin $PKG/usr/share/man/man1
+    cp sl $PKG/usr/bin/
+    cp sl.1 $PKG/usr/share/man/man1/
+}

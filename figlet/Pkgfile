@@ -1,0 +1,11 @@
+name=figlet
+version=2.2.5
+release=1
+source=(https://github.com/cmatsuoka/figlet/archive/refs/tags/$version.tar.gz)
+depends=
+
+build() {
+    cd $name-$version
+    make
+    make DESTDIR=$PKG install
+}
